@@ -1,0 +1,843 @@
+/* =========================================================
+   Lucky Click — 純手寫深色奇幻 RPG 樣式表（零外部依賴）
+   ========================================================= */
+
+:root {
+  --bg-root: #0d1117;
+  --bg-panel: #161b22;
+  --bg-card: #1c222b;
+  --bg-elevated: #242c38;
+  --border-subtle: #30363d;
+  --border-strong: #484f58;
+
+  --text-main: #e6edf3;
+  --text-muted: #8b949e;
+  --text-accent: #58a6ff;
+
+  --color-hunting: #f85149;
+  --color-mining: #e3b341;
+  --color-fishing: #39c5cf;
+  --color-dungeon: #bc8cff;
+  --color-success: #3fb950;
+  --color-danger: #f85149;
+
+  /* 稀有度顏色（靈感來自 Hypixel Skyblock） */
+  --rarity-common: #c9d1d9;
+  --rarity-uncommon: #3fb950;
+  --rarity-rare: #58a6ff;
+  --rarity-epic: #bc8cff;
+  --rarity-legendary: #f0b429;
+  --rarity-mythic: #ff77c8;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", "Microsoft JhengHei", sans-serif;
+  background: radial-gradient(circle at top, #171e2b 0%, var(--bg-root) 60%);
+  color: var(--text-main);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* 稀有度文字輔助類 */
+.rarity-common { color: var(--rarity-common); }
+.rarity-uncommon { color: var(--rarity-uncommon); }
+.rarity-rare { color: var(--rarity-rare); }
+.rarity-epic { color: var(--rarity-epic); }
+.rarity-legendary { color: var(--rarity-legendary); }
+.rarity-mythic { color: var(--rarity-mythic); }
+
+/* 整體容器 */
+.app-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* 頂部狀態列 */
+.top-bar {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 14px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: var(--shadow-card);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  font-size: 2rem;
+  filter: drop-shadow(0 0 8px rgba(88, 166, 255, 0.35));
+}
+
+.brand-title {
+  font-size: 1.35rem;
+  letter-spacing: 0.5px;
+}
+
+.brand-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.player-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.stat-pill {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+}
+
+.stat-label {
+  color: var(--text-muted);
+}
+
+.stat-value {
+  font-weight: 700;
+}
+
+/* 導覽列 */
+.main-nav {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 10px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.nav-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-group-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+
+.nav-btn {
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 7px 12px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.nav-btn:hover {
+  border-color: var(--text-accent);
+  background: var(--bg-elevated);
+}
+
+.nav-btn.active {
+  background: #1f334d;
+  border-color: var(--text-accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.nav-btn small {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.nav-btn.active small {
+  color: #b7d7ff;
+}
+
+/* 主內容區與分頁 */
+.main-content {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  min-height: 520px;
+  box-shadow: var(--shadow-card);
+}
+
+.view-panel {
+  display: none;
+  flex-direction: column;
+  gap: 14px;
+  animation: fadeIn 0.18s ease;
+}
+
+.view-panel.active {
+  display: flex;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.panel-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* 經驗條 */
+.exp-box {
+  min-width: 220px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 8px 12px;
+}
+
+.exp-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  margin-bottom: 6px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 8px;
+  background: #0d1117;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--color-hunting);
+  transition: width 0.25s ease;
+}
+
+.progress-fill.mining { background: var(--color-mining); }
+.progress-fill.fishing { background: var(--color-fishing); }
+.progress-fill.dungeon { background: var(--color-dungeon); }
+
+/* 次級工具列 */
+.sub-toolbar {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.88rem;
+}
+
+.toolbar-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 卡片與按鈕 */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.placeholder-box {
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 36px 20px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.btn {
+  background: var(--bg-elevated);
+  color: var(--text-main);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 7px 12px;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.btn:hover:not(:disabled) {
+  background: #2f3a4a;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: #1f6feb;
+  border-color: #388bfd;
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #388bfd;
+}
+
+.btn-accent {
+  background: #8957e5;
+  border-color: #a371f7;
+  color: #fff;
+}
+
+.btn-danger {
+  background: #8e1e20;
+  border-color: #f85149;
+  color: #fff;
+}
+
+.btn-sm {
+  padding: 4px 9px;
+  font-size: 0.8rem;
+}
+
+.icon-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  border-radius: var(--radius-sm);
+  padding: 6px 9px;
+  cursor: pointer;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+input, select, textarea {
+  background: var(--bg-root);
+  color: var(--text-main);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 7px 10px;
+  font-family: inherit;
+  font-size: 0.88rem;
+}
+
+.code-textarea {
+  width: 100%;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.8rem;
+  resize: vertical;
+}
+
+.muted {
+  color: var(--text-muted);
+  font-size: 0.84rem;
+}
+
+.field-label {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* 設定頁與管理員面板 */
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.admin-auth-row {
+  display: flex;
+  gap: 8px;
+}
+
+.admin-auth-row input {
+  flex: 1;
+}
+
+.admin-panel {
+  border-color: var(--color-dungeon);
+  background: linear-gradient(180deg, rgba(188, 140, 255, 0.08), var(--bg-card));
+}
+
+.admin-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.admin-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.admin-block {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-block h4 {
+  font-size: 0.9rem;
+  color: var(--color-dungeon);
+}
+
+.admin-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.admin-inline input[type="number"] {
+  width: 78px;
+}
+
+/* 彈窗 Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+}
+
+.modal-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 540px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+}
+
+.modal-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-body {
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Toast 通知 */
+.toast-container {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 200;
+  pointer-events: none;
+}
+
+.toast {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--text-accent);
+  color: var(--text-main);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.86rem;
+  box-shadow: var(--shadow-card);
+  animation: fadeIn 0.2s ease;
+}
+
+.toast.success { border-left-color: var(--color-success); }
+.toast.warning { border-left-color: var(--color-mining); }
+.toast.error { border-left-color: var(--color-danger); }
+
+/* RWD 調整 */
+@media (max-width: 640px) {
+  .app-shell {
+    padding: 10px;
+  }
+  .top-bar {
+    padding: 12px;
+  }
+  .main-content {
+    padding: 12px;
+  }
+}
+
+
+/* =========================================================
+   第三階段新增：四大區域、裝備／倉庫／鍛造爐與互動動畫樣式
+   ========================================================= */
+
+/* 區域一：狩獵場 */
+.arena-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.monster-card {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  overflow: hidden;
+  transition: transform 0.08s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.monster-card:hover:not(.respawning) {
+  border-color: var(--color-hunting);
+  transform: translateY(-2px);
+}
+
+.monster-card:active:not(.respawning) {
+  transform: scale(0.97);
+}
+
+.monster-card.elite {
+  border-color: var(--rarity-legendary);
+  box-shadow: 0 0 18px rgba(240, 180, 41, 0.25);
+  background: linear-gradient(180deg, rgba(240, 180, 41, 0.1), var(--bg-card));
+}
+
+.monster-card.respawning {
+  opacity: 0.45;
+  cursor: wait;
+}
+
+.monster-emoji {
+  font-size: 3rem;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.monster-name {
+  font-weight: 700;
+  font-size: 0.98rem;
+  margin-bottom: 8px;
+}
+
+.hp-bar-wrap {
+  background: #0d1117;
+  border-radius: 999px;
+  height: 10px;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+
+.hp-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #da3633, #f85149);
+  transition: width 0.12s ease;
+}
+
+.hp-bar-fill.player {
+  background: linear-gradient(90deg, #2ea043, #3fb950);
+}
+
+.hp-bar-fill.mp {
+  background: linear-gradient(90deg, #1f6feb, #58a6ff);
+}
+
+.hp-text {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* 傷害飄字動畫 */
+.float-dmg {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  transform: translate(-50%, 0);
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: #ffffff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+  pointer-events: none;
+  animation: floatUp 0.65s ease-out forwards;
+  z-index: 5;
+}
+
+.float-dmg.crit {
+  color: #f0b429;
+  font-size: 1.3rem;
+}
+
+@keyframes floatUp {
+  0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -38px) scale(1.12); }
+}
+
+/* 區域二：礦脈區 */
+.mining-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mining-nodes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.ore-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.ore-card.emerald-node {
+  border-color: var(--color-success);
+  background: linear-gradient(180deg, rgba(63, 185, 80, 0.12), var(--bg-card));
+}
+
+.ore-emoji {
+  font-size: 3.2rem;
+}
+
+.prob-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+}
+
+/* 區域三：漁業海岸 */
+.fishing-pond {
+  background: linear-gradient(180deg, rgba(57, 197, 207, 0.08), rgba(13, 17, 23, 0.6));
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 28px 18px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.bobber-icon {
+  font-size: 3.4rem;
+  transition: transform 0.2s ease;
+}
+
+.bobber-icon.waiting {
+  animation: bobbing 1.2s ease-in-out infinite;
+}
+
+.bobber-icon.hooked {
+  animation: shakeFast 0.35s ease-in-out infinite;
+  filter: drop-shadow(0 0 12px rgba(240, 180, 41, 0.7));
+}
+
+@keyframes bobbing {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+@keyframes shakeFast {
+  0%, 100% { transform: rotate(0deg) scale(1.08); }
+  25% { transform: rotate(-10deg) scale(1.12); }
+  75% { transform: rotate(10deg) scale(1.12); }
+}
+
+/* 區域四：地牢 */
+.floor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.combat-arena {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.combat-unit {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.combat-unit.boss {
+  border-color: var(--rarity-mythic);
+  box-shadow: 0 0 18px rgba(255, 119, 200, 0.2);
+}
+
+.combat-log {
+  background: var(--bg-root);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  max-height: 170px;
+  overflow-y: auto;
+  font-size: 0.83rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* 漸進式開箱動畫 */
+.chest-stage {
+  text-align: center;
+  padding: 18px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.chest-icon {
+  font-size: 4rem;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.15s ease;
+}
+
+.chest-icon.shaking {
+  animation: shakeFast 0.25s ease-in-out infinite;
+}
+
+/* 裝備／倉庫／鍛造爐網格 */
+.section-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+}
+
+.item-row {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.item-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.item-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+}
